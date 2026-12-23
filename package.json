@@ -38,7 +38,7 @@
     "react-dom": "^19.3.1",
     "react-intl": "^12.1.4",
     "react-markdown": "^10",
-    "react-router": "^8.4.0",
+    "react-router": "^8.5.1",
     "zod": "^4"
   },
   "devDependencies": {
@@ -67,8 +67,15 @@
     "tailwindcss": "^4.3.3",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.71.2",
-    "vite": "^8.3.4",
+    "vite": "^8.3.7",
     "vite-plugin-pwa": "^2",
     "vitest": "^5"
+  },
+  "resolutions": {
+    "tar": "^8.0.2",
+    "minimatch@npm:^10.2.2": "^11.0.8",
+    "minimatch@npm:^10.2.4": "^11.0.8",
+    "minimatch@npm:^10.2.5": "^11.0.8",
+    "glob@npm:^11.0.1": "^15.0.10"
   }
 }
