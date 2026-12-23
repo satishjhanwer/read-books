@@ -19,10 +19,8 @@ window.matchMedia = (query: string) =>
     onchange: null,
     addEventListener: () => undefined,
     removeEventListener: () => undefined,
-    addListener: () => undefined,
-    removeListener: () => undefined,
     dispatchEvent: () => false,
-  }) satisfies MediaQueryList;
+  }) as unknown as MediaQueryList; // skips the deprecated addListener/removeListener the app never calls
 
 beforeAll(() => {
   server.listen({ onUnhandledRequest: 'error' });
