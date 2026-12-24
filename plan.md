@@ -10,7 +10,6 @@ and Spanish and French.
 ## 1. Maintenance
 
 - [ ] **TypeScript 7:** it's pinned to `~6.0` because typescript-eslint supports only `<6.1`. Upgrade both once typescript-eslint supports TS 7.
-- [ ] **MSW 3:** the tests use MSW 2.x. Check the migration guide before upgrading. The handlers are in `src/test/handlers.ts` and in the tests that call `server.use`.
 - [ ] **Coverage gate:** `yarn test:coverage` exists but CI doesn't enforce it. Add thresholds in `vite.config.ts` (`test.coverage.thresholds`) and run it in the `check` job.
 
 ## 2. Feature backlog

@@ -90,7 +90,7 @@ scripts/         serve-pages.mjs (GitHub Pages simulator for e2e)
 ## Testing
 
 - **Unit:** Vitest config lives in `vite.config.ts` and only collects `src/**/*.test.{ts,tsx}`, so `*.spec.ts` files are Playwright's.
-  - `src/test/setup.ts` starts MSW with `onUnhandledRequest: 'error'`, so a request without a handler fails the test.
+  - `src/test/setup.ts` starts MSW with `onUnhandledFrame: 'error'`, so a request without a handler fails the test.
   - Default handlers serve trimmed real fixtures: The Hobbit `OL27482W` and Tolkien `OL26320A`, for any ID. Override a route per test with `server.use(...)`.
   - The setup also stubs `window.scrollTo` and `window.matchMedia` (light OS theme; override with `vi.spyOn`). Lazy route chunks are slow to transform on a cold, busy run, so `findBy*` waits up to 10 s and tests time out at 15 s.
   - After each test, the setup clears localStorage and calls `resetForTests()` on the reading-list store and the theme store, because both cache their state at module level. Seed a list with `setShelf(...)` before rendering.
@@ -109,7 +109,6 @@ scripts/         serve-pages.mjs (GitHub Pages simulator for e2e)
 - The canonical and Open Graph URLs in `index.html`, `public/robots.txt` and `public/sitemap.xml` hardcode the domain. The sitemap lists only the homepage, because deep links return HTTP 404.
 - The app used to live at `satishjhanwer.dev/read-books/`. GitHub redirects that path here, but browsers refuse a redirected `sw.js`, so earlier visitors keep the old cached app until they clear its site data.
 - GitHub Pages has no SPA routing. The `spaFallback` plugin in `vite.config.ts` copies `dist/index.html` to `dist/404.html`, so unknown paths load the app and the router renders them.
-- `.github/dependabot.yml` opens weekly update PRs for npm and actions, with minor and patch updates grouped. It skips TypeScript minors/majors (pinned) and `@types/node` majors (keep in step with `.nvmrc`).
 - All workflow jobs share the composite action `.github/actions/setup`: Node, Corepack, Yarn cache, and `yarn install --immutable`.
 
 ## Conventions

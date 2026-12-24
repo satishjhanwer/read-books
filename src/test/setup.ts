@@ -23,7 +23,7 @@ window.matchMedia = (query: string) =>
   }) as unknown as MediaQueryList; // skips the deprecated addListener/removeListener the app never calls
 
 beforeAll(() => {
-  server.listen({ onUnhandledRequest: 'error' });
+  server.listen({ onUnhandledFrame: 'error' });
 });
 afterEach(() => {
   server.resetHandlers();
