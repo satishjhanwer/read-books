@@ -105,10 +105,11 @@ scripts/         serve-pages.mjs (GitHub Pages simulator for e2e)
 
 ## Deployment
 
-- `.github/workflows/deploy.yml` runs on every push to `master`: lint, typecheck, test, build, then `actions/deploy-pages`. One-time setup: repo Settings → Pages → Source: "GitHub Actions", Custom domain: `books.satishjhanwer.dev` (no `CNAME` file needed for Actions deployments).
+- `.github/workflows/deploy.yml` runs on every push to `master`: a `build` job (lint, typecheck, test, build) and an `e2e` job (Playwright), then `actions/deploy-pages` once both pass. One-time setup: repo Settings → Pages → Source: "GitHub Actions", Custom domain: `books.satishjhanwer.dev` (no `CNAME` file needed for Actions deployments).
 - The canonical and Open Graph URLs in `index.html`, `public/robots.txt` and `public/sitemap.xml` hardcode the domain. The sitemap lists only the homepage, because deep links return HTTP 404.
 - The app used to live at `satishjhanwer.dev/read-books/`. GitHub redirects that path here, but browsers refuse a redirected `sw.js`, so earlier visitors keep the old cached app until they clear its site data.
 - GitHub Pages has no SPA routing. The `spaFallback` plugin in `vite.config.ts` copies `dist/index.html` to `dist/404.html`, so unknown paths load the app and the router renders them.
+- `.github/dependabot.yml` opens weekly update PRs for npm and actions, with minor and patch updates grouped. It skips TypeScript minors/majors (pinned) and `@types/node` majors (keep in step with `.nvmrc`).
 - All workflow jobs share the composite action `.github/actions/setup`: Node, Corepack, Yarn cache, and `yarn install --immutable`.
 
 ## Conventions

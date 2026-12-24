@@ -9,7 +9,6 @@ and Spanish and French.
 
 ## 1. Maintenance
 
-- [ ] **Add `.github/dependabot.yml`:** Dependabot security updates already run, but there are no regular version updates. Add weekly updates for `npm` (it handles Yarn 4) and `github-actions`. Group minor and patch updates to keep the PR count low. Yarn's age quarantine (`YN0016`) may block brand-new versions; that's expected.
 - [ ] **TypeScript 7:** it's pinned to `~6.0` because typescript-eslint supports only `<6.1`. Upgrade both once typescript-eslint supports TS 7.
 - [ ] **MSW 3:** the tests use MSW 2.x. Check the migration guide before upgrading. The handlers are in `src/test/handlers.ts` and in the tests that call `server.use`.
 - [ ] **Coverage gate:** `yarn test:coverage` exists but CI doesn't enforce it. Add thresholds in `vite.config.ts` (`test.coverage.thresholds`) and run it in the `check` job.

@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
-      # Guard the deploy with the fast checks; the full CI workflow (incl. e2e) runs alongside.
+      # Guard the deploy with the fast checks here and the e2e job below.
       - run: yarn lint
       - run: yarn typecheck
       - run: yarn test
@@ -31,8 +31,16 @@ jobs:
         with:
           path: dist
 
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: yarn playwright install --with-deps chromium
+      - run: yarn test:e2e
+
   deploy:
-    needs: build
+    needs: [build, e2e]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

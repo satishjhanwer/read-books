@@ -23,7 +23,7 @@ Vitest + Testing Library + MSW · Playwright + axe · GitHub Actions · GitHub P
 
 ## Getting started
 
-Requires Node 24+ (see `.nvmrc`) and Corepack, which provides the pinned Yarn version.
+Requires Node 26+ (see `.nvmrc`) and Corepack, which provides the pinned Yarn version.
 
 ```sh
 npm install --global corepack   # Node 25+ no longer bundles it
@@ -74,8 +74,8 @@ redirects, and returns typed app models, so components never handle raw API data
 
 ## Deployment
 
-Each push to `master` runs `.github/workflows/deploy.yml`: lint, typecheck, tests, build, then publish `dist/` to
-GitHub Pages. The build also writes `404.html` as a copy of `index.html`, so deep links like `/book/OL27482W`
+Each push to `master` runs `.github/workflows/deploy.yml`: lint, typecheck, unit and end-to-end tests, build, then
+publish `dist/` to GitHub Pages. The build also writes `404.html` as a copy of `index.html`, so deep links like `/book/OL27482W`
 work even though Pages has no SPA routing.
 
 One-time setup: **Settings → Pages → Source: GitHub Actions**, and **Custom domain: `books.satishjhanwer.dev`** (a DNS-only
