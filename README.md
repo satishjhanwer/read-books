@@ -2,7 +2,7 @@
 
 Search books and authors from the [Open Library](https://openlibrary.org) catalog.
 
-**Live:** <https://satishjhanwer.dev/read-books/>
+**Live:** <https://books.satishjhanwer.dev/>
 
 - Search books by title, author or keyword, or browse a subject. Sort by relevance, rating or date, filter by publication year, and share the URL.
 - Search authors by name
@@ -29,7 +29,7 @@ Requires Node 24+ (see `.nvmrc`) and Corepack, which provides the pinned Yarn ve
 npm install --global corepack   # Node 25+ no longer bundles it
 corepack enable
 yarn install
-yarn dev                        # http://localhost:5173/read-books/
+yarn dev                        # http://localhost:5173/
 ```
 
 ## Scripts
@@ -75,10 +75,11 @@ redirects, and returns typed app models, so components never handle raw API data
 ## Deployment
 
 Each push to `master` runs `.github/workflows/deploy.yml`: lint, typecheck, tests, build, then publish `dist/` to
-GitHub Pages. The build also writes `404.html` as a copy of `index.html`, so deep links like `/read-books/book/OL27482W`
+GitHub Pages. The build also writes `404.html` as a copy of `index.html`, so deep links like `/book/OL27482W`
 work even though Pages has no SPA routing.
 
-One-time setup: **Settings → Pages → Source: GitHub Actions**.
+One-time setup: **Settings → Pages → Source: GitHub Actions**, and **Custom domain: `books.satishjhanwer.dev`** (a DNS-only
+CNAME to `satishjhanwer.github.io` in Cloudflare). Actions deployments need no `CNAME` file.
 
 ## History
 

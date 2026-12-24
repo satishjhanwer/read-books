@@ -4,14 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Read Books v3 is a single-page app for searching books and authors in the [Open Library](https://openlibrary.org) catalog. It's built with Vite, React 19, and TypeScript, deployed to GitHub Pages at <https://satishjhanwer.dev/read-books/>. There is no backend: the browser calls Open Library directly. v3 is a rewrite of a react-boilerplate/Goodreads app that now exists only in git history. [plan.md](plan.md) is the roadmap: maintenance tasks, a prioritised feature backlog, and known limitations. Check it before starting new work, and tick off or remove items as they ship.
+Read Books v3 is a single-page app for searching books and authors in the [Open Library](https://openlibrary.org) catalog. It's built with Vite, React 19, and TypeScript, deployed to GitHub Pages at <https://books.satishjhanwer.dev/>. There is no backend: the browser calls Open Library directly. v3 is a rewrite of a react-boilerplate/Goodreads app that now exists only in git history. [plan.md](plan.md) is the roadmap: maintenance tasks, a prioritised feature backlog, and known limitations. Check it before starting new work, and tick off or remove items as they ship.
 
 ## Commands
 
 Node from `.nvmrc`, Yarn 4 through Corepack. Node 25+ doesn't bundle Corepack, so the first time run `npm install --global corepack && corepack enable`.
 
 ```sh
-yarn dev                     # dev server at http://localhost:5173/read-books/
+yarn dev                     # dev server at http://localhost:5173/
 yarn build                   # tsc -b && vite build -> dist/ (also writes dist/404.html)
 yarn lint                    # ESLint, typescript-eslint strictTypeChecked
 yarn typecheck               # tsc -b
@@ -72,7 +72,7 @@ scripts/         serve-pages.mjs (GitHub Pages simulator for e2e)
   - Typed searches: the first one pushes a history entry and later edits replace it. Tabs, filters and submit each push their own entry.
   - Year inputs commit once 4 digits are typed, on clear, or on blur (for short years), so partial input never runs a search.
   - When the URL changes from outside (back/forward, a suggestion or subject link), the input resets to match. This uses a render-time state adjustment, not an effect.
-- **Routing:** `src/routes.tsx` exports `routes` and `basename`. `Layout` is the root, with `errorElement: RouteError`. The book and author pages are `lazy` routes, which keeps react-markdown out of the first load. Vite `base` is `/read-books/`, and the router basename comes from `import.meta.env.BASE_URL`.
+- **Routing:** `src/routes.tsx` exports `routes` and `basename`. `Layout` is the root, with `errorElement: RouteError`. The book and author pages are `lazy` routes, which keeps react-markdown out of the first load. Vite `base` is `/`, and the router basename comes from `import.meta.env.BASE_URL`.
 - **i18n:** react-intl with flat catalogs.
   - Message IDs are type-checked against `en.json` through the `FormatjsIntl` augmentation in `src/i18n/messages.ts`. Every other catalog (`de`, `es`, `fr`) must have exactly the same keys, enforced by `satisfies` and a test that also parses each ICU message, so add every new string to all four files.
   - To add a language: create `src/i18n/<code>.json`, then list it in `LOCALES`, `LOCALE_NAMES` (in its own language) and `MESSAGES`. The browser language picks it automatically on first visit.
@@ -105,7 +105,9 @@ scripts/         serve-pages.mjs (GitHub Pages simulator for e2e)
 
 ## Deployment
 
-- `.github/workflows/deploy.yml` runs on every push to `master`: lint, typecheck, test, build, then `actions/deploy-pages`. One-time setup: repo Settings → Pages → Source: "GitHub Actions".
+- `.github/workflows/deploy.yml` runs on every push to `master`: lint, typecheck, test, build, then `actions/deploy-pages`. One-time setup: repo Settings → Pages → Source: "GitHub Actions", Custom domain: `books.satishjhanwer.dev` (no `CNAME` file needed for Actions deployments).
+- The canonical and Open Graph URLs in `index.html`, `public/robots.txt` and `public/sitemap.xml` hardcode the domain. The sitemap lists only the homepage, because deep links return HTTP 404.
+- The app used to live at `satishjhanwer.dev/read-books/`. GitHub redirects that path here, but browsers refuse a redirected `sw.js`, so earlier visitors keep the old cached app until they clear its site data.
 - GitHub Pages has no SPA routing. The `spaFallback` plugin in `vite.config.ts` copies `dist/index.html` to `dist/404.html`, so unknown paths load the app and the router renders them.
 - All workflow jobs share the composite action `.github/actions/setup`: Node, Corepack, Yarn cache, and `yarn install --immutable`.
 

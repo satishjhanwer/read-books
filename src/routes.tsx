@@ -30,5 +30,5 @@ export const routes: RouteObject[] = [
   },
 ];
 
-/** Vite's BASE_URL ('/read-books/') without the trailing slash, as the router expects. */
+/** Vite's BASE_URL without the trailing slash, as the router expects ('/' stays '/'). */
 export const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';

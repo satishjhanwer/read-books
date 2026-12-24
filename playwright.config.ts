@@ -11,8 +11,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: {
-    // Trailing slash matters: relative page.goto('book/…') paths resolve under /read-books/.
-    baseURL: `http://localhost:${String(PORT)}/read-books/`,
+    baseURL: `http://localhost:${String(PORT)}/`,
     trace: 'retain-on-failure',
     // The production build registers a service worker; only e2e/pwa.spec.ts opts back in.
     serviceWorkers: 'block',
@@ -25,7 +24,7 @@ export default defineConfig({
   webServer: {
     command: `yarn build && yarn serve:pages`,
     env: { PORT: String(PORT) },
-    url: `http://localhost:${String(PORT)}/read-books/`,
+    url: `http://localhost:${String(PORT)}/`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },

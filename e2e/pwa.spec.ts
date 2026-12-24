@@ -5,10 +5,10 @@ test.use({ serviceWorkers: 'allow' });
 test('is installable', async ({ page }) => {
   await page.goto('');
   const href = await page.locator('link[rel="manifest"]').getAttribute('href');
-  expect(href).toBe('/read-books/manifest.webmanifest');
+  expect(href).toBe('/manifest.webmanifest');
 
   const manifest = (await (await page.request.get(href ?? '')).json()) as Record<string, unknown>;
-  expect(manifest).toMatchObject({ name: 'Read Books', start_url: '/read-books/', display: 'standalone' });
+  expect(manifest).toMatchObject({ name: 'Read Books', start_url: '/', display: 'standalone' });
 });
 
 test('recently viewed pages work offline', async ({ page, context }) => {

@@ -12,7 +12,7 @@ test('search, open a book, then its author, and come back', async ({ page, check
 
   await page.getByRole('link', { name: 'The Hobbit' }).first().click();
   await expect(page.getByRole('heading', { level: 1, name: 'The Hobbit' })).toBeVisible();
-  await expect(page).toHaveURL(/\/read-books\/book\/OL27482W$/);
+  await expect(page).toHaveURL('/book/OL27482W');
   await expect(page).toHaveTitle('The Hobbit · Read Books');
   await checkA11y();
 

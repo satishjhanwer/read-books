@@ -7,7 +7,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
 
 /**
- * GitHub Pages has no SPA fallback: a deep link such as /read-books/book/OL27482W would 404.
+ * GitHub Pages has no SPA fallback: a deep link such as /book/OL27482W would 404.
  * Pages serves 404.html for unknown paths, so make it a copy of the app shell and let the router take over.
  */
 function spaFallback(): Plugin {
@@ -79,9 +79,9 @@ const pwa = VitePWA({
   },
 });
 
-// Served from https://satishjhanwer.dev/read-books/ on GitHub Pages.
+// Served from the root of https://books.satishjhanwer.dev/ on GitHub Pages.
 export default defineConfig({
-  base: '/read-books/',
+  base: '/',
   plugins: [react(), tailwindcss(), pwa, spaFallback()],
   build: {
     rolldownOptions: {
