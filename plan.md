@@ -2,12 +2,14 @@
 
 Future work for Read Books. v3 (Vite + React + TypeScript on the Open Library API) is live at
 <https://books.satishjhanwer.dev/>. It was merged in #44 and is deployed by `deploy.yml` on every push to `master`.
-The original rewrite plan is in git history, and the current architecture is in [CLAUDE.md](CLAUDE.md).
+The original rewrite plan is in [#44](https://github.com/satishjhanwer/read-books/pull/44), and the current architecture is in [CLAUDE.md](CLAUDE.md).
 Shipped since launch: the reading list (`/list`); better search (subject filters, author search, sort and year filters);
 a richer book page (ratings breakdown, editions, more by the author); PWA/offline support; a light/dark theme switch;
 and Spanish and French.
 
 ## 1. Maintenance
+
+Dependency updates are manual: there is no Dependabot version-update config (removed in `2602ebf`).
 
 - [ ] **TypeScript 7:** it's pinned to `~6.0` because typescript-eslint supports only `<6.1`. Upgrade both once typescript-eslint supports TS 7.
 - [ ] **Coverage gate:** `yarn test:coverage` exists but CI doesn't enforce it. Add thresholds in `vite.config.ts` (`test.coverage.thresholds`) and run it in the `check` job.

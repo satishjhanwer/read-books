@@ -34,17 +34,19 @@ yarn dev                        # http://localhost:5173/
 
 ## Scripts
 
-| Command            | What it does                                                          |
-| ------------------ | --------------------------------------------------------------------- |
-| `yarn dev`         | Dev server with hot reload                                            |
-| `yarn build`       | Type-check and build to `dist/`                                       |
-| `yarn preview`     | Serve the production build                                            |
-| `yarn serve:pages` | Serve `dist/` the way GitHub Pages does (no SPA fallback)             |
-| `yarn test`        | Unit and component tests (Vitest)                                     |
-| `yarn test:e2e`    | End-to-end and accessibility tests (Playwright; builds the app first) |
-| `yarn lint`        | ESLint                                                                |
-| `yarn typecheck`   | TypeScript                                                            |
-| `yarn format`      | Prettier                                                              |
+| Command              | What it does                                                          |
+| -------------------- | --------------------------------------------------------------------- |
+| `yarn dev`           | Dev server with hot reload                                            |
+| `yarn build`         | Type-check and build to `dist/`                                       |
+| `yarn preview`       | Serve the production build                                            |
+| `yarn serve:pages`   | Serve `dist/` the way GitHub Pages does (no SPA fallback)             |
+| `yarn test`          | Unit and component tests (Vitest)                                     |
+| `yarn test:watch`    | Unit and component tests in watch mode                                |
+| `yarn test:coverage` | Unit and component tests with a coverage report                       |
+| `yarn test:e2e`      | End-to-end and accessibility tests (Playwright; builds the app first) |
+| `yarn lint`          | ESLint (`yarn lint:fix` also applies fixes)                           |
+| `yarn typecheck`     | TypeScript                                                            |
+| `yarn format`        | Prettier (`yarn format:check` only checks, as CI does)                |
 
 First-time e2e setup: `yarn playwright install chromium`.
 
@@ -54,10 +56,11 @@ First-time e2e setup: `yarn playwright install chromium`.
 src/
   api/          Open Library client: fetch, Zod validation, mapping to app types
   components/   Shared UI (layout, book cards, covers, ratings, error states)
-  features/     search/, book/, author/ pages and their data hooks
+  features/     search/, book/, author/ and reading-list/: pages, data hooks, reading list storage
   i18n/         en/de/es/fr message catalogs and locale provider
   lib/          Query client (and its localStorage persistence), theme store, small helpers
   test/         MSW handlers, fixtures and render helpers
+public/         Favicon, PWA icons, robots.txt and sitemap.xml
 e2e/            Playwright tests (Open Library mocked from the same fixtures)
 scripts/        Local GitHub Pages simulator used by e2e
 ```
@@ -84,7 +87,7 @@ CNAME to `satishjhanwer.github.io` in Cloudflare). Actions deployments need no `
 ## History
 
 v3 is a rewrite. v2 was a react-boilerplate app (Redux, redux-saga, webpack, Express) built on the Goodreads API, which
-was shut down in 2020. It's still in the git history.
+was shut down in 2020. The rewrite is in [#44](https://github.com/satishjhanwer/read-books/pull/44).
 
 ## License
 
